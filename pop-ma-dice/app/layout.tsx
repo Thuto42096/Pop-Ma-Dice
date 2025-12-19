@@ -47,22 +47,6 @@ export async function generateMetadata(): Promise<Metadata> {
       description: "A fun dice game on the Base network. Roll the dice, test your luck, and win big!",
       images: [`${URL}/pop-ma-dice-logo.png`],
     },
-    other: {
-      "fc:frame": JSON.stringify({
-        version: "next",
-        imageUrl: heroImage,
-        button: {
-          title: `Launch ${projectName}`,
-          action: {
-            type: "launch_frame",
-            name: projectName,
-            url: URL,
-            splashImageUrl: splashImage,
-            splashBackgroundColor: splashBgColor,
-          },
-        },
-      }),
-    },
   };
 }
 

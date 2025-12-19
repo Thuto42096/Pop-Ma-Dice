@@ -1,30 +1,11 @@
 "use client";
 
-import { type ReactNode } from "react";
+import { type ReactNode, useMemo, useEffect, useState } from "react";
 import { base } from "wagmi/chains";
 import { MiniKitProvider } from "@coinbase/onchainkit/minikit";
 import { WagmiProvider, createConfig, http } from "wagmi";
 import { coinbaseWallet, metaMask, walletConnect } from "@wagmi/connectors";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-
-// Create Wagmi config with multiple wallet connectors
-const config = createConfig({
-  chains: [base],
-  connectors: [
-    coinbaseWallet({
-      appName: "Pop Ma Dice",
-      appLogoUrl: process.env.NEXT_PUBLIC_ICON_URL || "/pop-ma-dice-logo.png",
-    }),
-    metaMask(),
-    walletConnect({
-      projectId: process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID || "",
-    }),
-  ],
-  transports: {
-    [base.id]: http(process.env.NEXT_PUBLIC_BASE_RPC_URL || "https://mainnet.base.org"),
-  },
-  ssr: true,
-});
 
 // Create React Query client
 const queryClient = new QueryClient({
@@ -37,6 +18,36 @@ const queryClient = new QueryClient({
 });
 
 export function Providers(props: { children: ReactNode }) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Create Wagmi config inside component to avoid SSR issues
+  const config = useMemo(() => createConfig({
+    chains: [base],
+    connectors: [
+      coinbaseWallet({
+        appName: "Pop Ma Dice",
+        appLogoUrl: process.env.NEXT_PUBLIC_ICON_URL || "/pop-ma-dice-logo.png",
+      }),
+      metaMask(),
+      walletConnect({
+        projectId: process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID || "",
+      }),
+    ],
+    transports: {
+      [base.id]: http(process.env.NEXT_PUBLIC_BASE_RPC_URL || "https://mainnet.base.org"),
+    },
+    ssr: true,
+  }), []);
+
+  // Don't render providers until mounted on client
+  if (!mounted) {
+    return <>{props.children}</>;
+  }
+
   return (
     <WagmiProvider config={config}>
       <QueryClientProvider client={queryClient}>

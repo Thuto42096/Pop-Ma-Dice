@@ -10,6 +10,11 @@ const nextConfig = {
     // Disable ESLint during build to allow warnings
     ignoreDuringBuilds: true,
   },
+  onDemandEntries: {
+    maxInactiveAge: 60 * 1000,
+    pagesBufferLength: 5,
+  },
+  staticPageGenerationTimeout: 120,
 };
 
 export default nextConfig;

@@ -321,7 +321,7 @@ export default function DiceGame() {
             height={200}
             className="w-48 h-auto mx-auto mb-3 drop-shadow-xl hover:scale-105 transition-all duration-300 rounded-xl"
             priority
-            onError={(e) => {
+            onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
               // Fallback to text logo if image fails to load
               const target = e.target as HTMLImageElement;
               target.style.display = 'none';
@@ -565,6 +565,7 @@ export default function DiceGame() {
           </div>
         )}
       </div>
+      {/* @ts-ignore */}
       <style jsx global>{`
         body { background: #166534; }
         .glow { box-shadow: 0 0 20px 5px #ffd700; }
