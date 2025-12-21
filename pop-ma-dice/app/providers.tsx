@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useMemo, useEffect, useState } from "react";
+import { type ReactNode, useMemo } from "react";
 import { base } from "wagmi/chains";
 import { MiniKitProvider } from "@coinbase/onchainkit/minikit";
 import { WagmiProvider, createConfig, http } from "wagmi";
@@ -18,12 +18,6 @@ const queryClient = new QueryClient({
 });
 
 export function Providers(props: { children: ReactNode }) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   // Create Wagmi config inside component to avoid SSR issues
   const config = useMemo(() => createConfig({
     chains: [base],
@@ -43,11 +37,7 @@ export function Providers(props: { children: ReactNode }) {
     ssr: true,
   }), []);
 
-  // Don't render providers until mounted on client
-  if (!mounted) {
-    return <>{props.children}</>;
-  }
-
+  // Always render with providers, but they'll handle SSR internally
   return (
     <WagmiProvider config={config}>
       <QueryClientProvider client={queryClient}>

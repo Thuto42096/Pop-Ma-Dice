@@ -3,52 +3,48 @@ import "./theme.css";
 import type { Metadata, Viewport } from "next";
 import { Providers } from "./providers";
 
+export const dynamic = 'force-dynamic';
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
 };
 
-export async function generateMetadata(): Promise<Metadata> {
-  const URL = process.env.NEXT_PUBLIC_URL || 'https://pop-ma-dice.vercel.app';
-  const projectName = process.env.NEXT_PUBLIC_ONCHAINKIT_PROJECT_NAME || 'Pop Ma Dice';
-  const heroImage = process.env.NEXT_PUBLIC_APP_HERO_IMAGE || `${URL}/pop-ma-dice-logo.png`;
-  const splashImage = process.env.NEXT_PUBLIC_APP_SPLASH_IMAGE || `${URL}/pop-ma-dice-logo.png`;
-  const splashBgColor = process.env.NEXT_PUBLIC_SPLASH_BACKGROUND_COLOR || '#16a34a';
+const URL = process.env.NEXT_PUBLIC_URL || 'https://pop-ma-dice.vercel.app';
 
-  return {
+export const metadata: Metadata = {
+  title: "Pop Ma Dice - Roll the Dice Game",
+  description: "A fun dice game on the Base network. Roll the dice, test your luck, and win big! Play offchain or onchain with crypto stakes.",
+  keywords: ["dice game", "crypto", "Base network", "blockchain", "gambling", "onchain"],
+  authors: [{ name: "Pop Ma Dice" }],
+  icons: {
+    icon: "/pop-ma-dice-logo.png",
+    shortcut: "/pop-ma-dice-logo.png",
+    apple: "/pop-ma-dice-logo.png",
+  },
+  openGraph: {
     title: "Pop Ma Dice - Roll the Dice Game",
-    description: "A fun dice game on the Base network. Roll the dice, test your luck, and win big! Play offchain or onchain with crypto stakes.",
-    keywords: ["dice game", "crypto", "Base network", "blockchain", "gambling", "onchain"],
-    authors: [{ name: "Pop Ma Dice" }],
-    icons: {
-      icon: "/pop-ma-dice-logo.png",
-      shortcut: "/pop-ma-dice-logo.png",
-      apple: "/pop-ma-dice-logo.png",
-    },
-    openGraph: {
-      title: "Pop Ma Dice - Roll the Dice Game",
-      description: "A fun dice game on the Base network. Roll the dice, test your luck, and win big!",
-      url: URL,
-      siteName: "Pop Ma Dice",
-      images: [
-        {
-          url: `${URL}/pop-ma-dice-logo.png`,
-          width: 1024,
-          height: 1024,
-          alt: "Pop Ma Dice Logo",
-        },
-      ],
-      locale: "en_US",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Pop Ma Dice - Roll the Dice Game",
-      description: "A fun dice game on the Base network. Roll the dice, test your luck, and win big!",
-      images: [`${URL}/pop-ma-dice-logo.png`],
-    },
-  };
-}
+    description: "A fun dice game on the Base network. Roll the dice, test your luck, and win big!",
+    url: URL,
+    siteName: "Pop Ma Dice",
+    images: [
+      {
+        url: `${URL}/pop-ma-dice-logo.png`,
+        width: 1024,
+        height: 1024,
+        alt: "Pop Ma Dice Logo",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pop Ma Dice - Roll the Dice Game",
+    description: "A fun dice game on the Base network. Roll the dice, test your luck, and win big!",
+    images: [`${URL}/pop-ma-dice-logo.png`],
+  },
+};
 
 export default function RootLayout({
   children,
