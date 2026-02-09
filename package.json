@@ -12,6 +12,6 @@
     "pop-ma-dice"
   ],
   "devDependencies": {
-    "next": "^15.3.3"
+    "next": "15.3.8"
   }
 }
